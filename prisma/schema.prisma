@@ -1,0 +1,101 @@
+// SENTO Personal Finance & Expense Tracker — Prisma Schema (PostgreSQL)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum WeekStart {
+  MONDAY
+  SUNDAY
+}
+
+model User {
+  id                     String        @id @default(cuid())
+  email                  String?       @unique
+  name                   String        @default("Personal")
+  currency               String        @default("PHP")
+  currencySymbol         String        @default("₱")
+  timezone               String        @default("Asia/Manila")
+  dateFormat             String        @default("MMM d, yyyy")
+  weekStartsOn           WeekStart     @default(MONDAY)
+  budgetWarningThreshold Int           @default(75)
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+  categories             Category[]
+  transactions           Transaction[]
+  budgets                Budget[]
+
+  @@map("users")
+}
+
+model Category {
+  id           String          @id @default(cuid())
+  name         String
+  type         TransactionType
+  icon         String          @default("tag")
+  color        String          @default("#16A875")
+  isDefault    Boolean         @default(false)
+  isActive     Boolean         @default(true)
+  userId       String?
+  user         User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  transactions Transaction[]
+  budgets      Budget[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@unique([name, type])
+  @@index([type, isActive])
+  @@index([userId])
+  @@map("categories")
+}
+
+model Transaction {
+  id          String          @id @default(cuid())
+  type        TransactionType
+  description String
+  amount      Decimal         @db.Decimal(14, 2)
+  categoryId  String
+  category    Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  date        DateTime
+  account     String?
+  notes       String?
+  userId      String?
+  user        User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([date])
+  @@index([type, date])
+  @@index([categoryId])
+  @@index([account])
+  @@index([userId])
+  @@map("transactions")
+}
+
+model Budget {
+  id         String   @id @default(cuid())
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  amount     Decimal  @db.Decimal(14, 2)
+  month      Int
+  year       Int
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([categoryId, month, year])
+  @@index([year, month])
+  @@index([userId])
+  @@map("budgets")
+}

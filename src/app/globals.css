@@ -1,26 +1,482 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   SENTO Design Tokens — Tactile Claymorphism Dual Theme System
+   Theme A: Minimalist Clay SaaS (DEFAULT)
+   Theme B: Dark Fintech Clay (.dark)
+   ============================================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #F4F7FB;
+  --foreground: #172033;
+  --card: #FFFFFF;
+  --card-foreground: #172033;
+  --popover: #FFFFFF;
+  --popover-foreground: #172033;
+  --primary: #16A875;
+  --primary-hover: #139467;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EDF2F8;
+  --secondary-foreground: #172033;
+  --muted: #EDF2F8;
+  --muted-foreground: #64748B;
+  --accent: #E6EEF6;
+  --accent-foreground: #172033;
+  --border: #E2E8F0;
+  --input: #DCE4EE;
+  --ring: #16A875;
+
+  --destructive: #DC6666;
+  --destructive-foreground: #FFFFFF;
+  --expense: #DC6666;
+  --expense-soft: #FEF2F2;
+  --expense-border: #FECACA;
+  --income: #16A875;
+  --income-soft: #ECFDF5;
+  --income-border: #A7F3D0;
+  --warning: #D97706;
+  --warning-soft: #FFFBEB;
+  --warning-border: #FDE68A;
+
+  --sidebar-background: #101D2C;
+  --sidebar-foreground: #F1F5F9;
+  --sidebar-muted: #94A3B8;
+  --sidebar-accent: #1B2C40;
+  --sidebar-border: #1E3148;
+
+  --chart-grid: #E2E8F0;
+  --chart-axis: #64748B;
+
+  /* Claymorphism elevation & bevel shadows — Light */
+  --clay-card-shadow:
+    0 10px 24px -8px rgba(16, 29, 44, 0.09),
+    0 3px 8px -2px rgba(16, 29, 44, 0.04),
+    inset 0 2px 3px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 6px rgba(148, 163, 184, 0.15);
+
+  --clay-card-hover-shadow:
+    0 14px 30px -8px rgba(16, 29, 44, 0.12),
+    0 4px 12px -2px rgba(16, 29, 44, 0.05),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(148, 163, 184, 0.18);
+
+  --clay-inset-shadow:
+    inset 0 2px 5px rgba(16, 29, 44, 0.06),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.9);
+
+  --clay-btn-primary-shadow:
+    0 8px 18px -6px rgba(22, 168, 117, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.32),
+    inset 0 -3px 5px rgba(9, 92, 63, 0.28);
+
+  --clay-btn-expense-shadow:
+    0 6px 14px -5px rgba(220, 102, 102, 0.24),
+    inset 0 2px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(220, 102, 102, 0.16);
+
+  --clay-btn-destructive-shadow:
+    0 8px 18px -6px rgba(220, 102, 102, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.28),
+    inset 0 -3px 5px rgba(153, 27, 27, 0.28);
+
+  --clay-btn-surface-shadow:
+    0 4px 10px -4px rgba(16, 29, 44, 0.09),
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(148, 163, 184, 0.14);
+
+  --clay-pill-shadow:
+    0 3px 8px -3px rgba(16, 29, 44, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 3px rgba(148, 163, 184, 0.12);
+
+  --clay-nav-active-shadow:
+    0 6px 16px -4px rgba(4, 10, 18, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.14),
+    inset 0 -2px 4px rgba(4, 10, 18, 0.35);
+
+  --clay-modal-shadow:
+    0 24px 48px -12px rgba(16, 29, 44, 0.22),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(148, 163, 184, 0.16);
+
+  /* Metallic Emerald Green Info Card — Light */
+  --metallic-emerald-bg: linear-gradient(
+    135deg,
+    #0E5B43 0%,
+    #147D5B 32%,
+    #19A374 58%,
+    #116B4E 82%,
+    #0B4634 100%
+  );
+  --metallic-emerald-border: rgba(110, 231, 183, 0.42);
+  --metallic-emerald-shadow:
+    0 14px 28px -8px rgba(11, 70, 52, 0.36),
+    0 5px 12px -3px rgba(11, 70, 52, 0.2),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.36),
+    inset 0 -4px 8px rgba(6, 42, 31, 0.42);
+  --metallic-emerald-hover-shadow:
+    0 18px 34px -8px rgba(11, 70, 52, 0.44),
+    0 6px 14px -3px rgba(11, 70, 52, 0.26),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.44),
+    inset 0 -4px 8px rgba(6, 42, 31, 0.46);
+
+  --metallic-emerald-soft-bg: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #F1FBF6 48%,
+    #E4F6EE 100%
+  );
+  --metallic-emerald-soft-border: rgba(22, 168, 117, 0.28);
+  --metallic-emerald-soft-shadow:
+    0 10px 24px -8px rgba(14, 91, 67, 0.12),
+    0 3px 8px -2px rgba(16, 29, 44, 0.05),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(22, 168, 117, 0.11);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #101D2C;
+  --foreground: #F1F5F9;
+  --card: #1B2A3A;
+  --card-foreground: #F1F5F9;
+  --popover: #1F3144;
+  --popover-foreground: #F1F5F9;
+  --primary: #16A875;
+  --primary-hover: #1BBF86;
+  --primary-foreground: #FFFFFF;
+  --secondary: #223447;
+  --secondary-foreground: #F1F5F9;
+  --muted: #223447;
+  --muted-foreground: #A3B1C2;
+  --accent: #273C52;
+  --accent-foreground: #F1F5F9;
+  --border: #2E4257;
+  --input: #2E4257;
+  --ring: #16A875;
+
+  --destructive: #F07878;
+  --destructive-foreground: #FFFFFF;
+  --expense: #F07878;
+  --expense-soft: rgba(240, 120, 120, 0.15);
+  --expense-border: rgba(240, 120, 120, 0.35);
+  --income: #16A875;
+  --income-soft: rgba(22, 168, 117, 0.18);
+  --income-border: rgba(22, 168, 117, 0.38);
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --warning-border: rgba(245, 158, 11, 0.35);
+
+  --sidebar-background: #0B1420;
+  --sidebar-foreground: #F1F5F9;
+  --sidebar-muted: #8B9BB0;
+  --sidebar-accent: #17273A;
+  --sidebar-border: #1C2E42;
+
+  --chart-grid: #2E4257;
+  --chart-axis: #A3B1C2;
+
+  /* Claymorphism elevation & bevel shadows — Dark Fintech */
+  --clay-card-shadow:
+    0 12px 28px -8px rgba(4, 10, 18, 0.55),
+    0 4px 10px -2px rgba(4, 10, 18, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.08),
+    inset 0 -3px 6px rgba(4, 10, 18, 0.38);
+
+  --clay-card-hover-shadow:
+    0 16px 34px -8px rgba(4, 10, 18, 0.65),
+    0 6px 14px -2px rgba(4, 10, 18, 0.42),
+    inset 0 1px 2px rgba(255, 255, 255, 0.11),
+    inset 0 -3px 6px rgba(4, 10, 18, 0.42);
+
+  --clay-inset-shadow:
+    inset 0 2px 6px rgba(4, 10, 18, 0.48),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+
+  --clay-btn-primary-shadow:
+    0 8px 20px -6px rgba(22, 168, 117, 0.5),
+    inset 0 2px 3px rgba(255, 255, 255, 0.25),
+    inset 0 -3px 5px rgba(6, 72, 49, 0.45);
+
+  --clay-btn-expense-shadow:
+    0 6px 16px -5px rgba(240, 120, 120, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    inset 0 -2px 4px rgba(4, 10, 18, 0.35);
+
+  --clay-btn-destructive-shadow:
+    0 8px 20px -6px rgba(240, 120, 120, 0.42),
+    inset 0 2px 3px rgba(255, 255, 255, 0.22),
+    inset 0 -3px 5px rgba(127, 29, 29, 0.45);
+
+  --clay-btn-surface-shadow:
+    0 6px 14px -4px rgba(4, 10, 18, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.08),
+    inset 0 -2px 4px rgba(4, 10, 18, 0.35);
+
+  --clay-pill-shadow:
+    0 4px 10px -3px rgba(4, 10, 18, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 -2px 3px rgba(4, 10, 18, 0.3);
+
+  --clay-nav-active-shadow:
+    0 8px 18px -4px rgba(2, 6, 12, 0.65),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    inset 0 -2px 4px rgba(2, 6, 12, 0.45);
+
+  --clay-modal-shadow:
+    0 28px 56px -12px rgba(2, 6, 12, 0.75),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1),
+    inset 0 -4px 8px rgba(2, 6, 12, 0.45);
+
+  /* Metallic Emerald Green Info Card — Dark Fintech */
+  --metallic-emerald-bg: linear-gradient(
+    135deg,
+    #0A3C2D 0%,
+    #105E46 32%,
+    #16835F 58%,
+    #0E503B 82%,
+    #072B20 100%
+  );
+  --metallic-emerald-border: rgba(52, 211, 153, 0.34);
+  --metallic-emerald-shadow:
+    0 16px 32px -8px rgba(2, 10, 8, 0.65),
+    0 5px 14px -3px rgba(16, 120, 85, 0.24),
+    inset 0 1.5px 2px rgba(167, 243, 208, 0.28),
+    inset 0 -4px 8px rgba(3, 20, 15, 0.55);
+  --metallic-emerald-hover-shadow:
+    0 20px 38px -8px rgba(2, 10, 8, 0.75),
+    0 6px 16px -3px rgba(22, 168, 117, 0.32),
+    inset 0 1.5px 2px rgba(167, 243, 208, 0.36),
+    inset 0 -4px 8px rgba(3, 20, 15, 0.6);
+
+  --metallic-emerald-soft-bg: linear-gradient(
+    135deg,
+    #1A2E3B 0%,
+    #18353B 55%,
+    #153B3B 100%
+  );
+  --metallic-emerald-soft-border: rgba(52, 211, 153, 0.26);
+  --metallic-emerald-soft-shadow:
+    0 12px 28px -8px rgba(4, 10, 18, 0.58),
+    0 4px 10px -2px rgba(16, 94, 70, 0.16),
+    inset 0 1px 2px rgba(167, 243, 208, 0.14),
+    inset 0 -3px 6px rgba(4, 10, 18, 0.42);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-expense: var(--expense);
+  --color-expense-soft: var(--expense-soft);
+  --color-expense-border: var(--expense-border);
+  --color-income: var(--income);
+  --color-income-soft: var(--income-soft);
+  --color-income-border: var(--income-border);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
 }
 
+html,
 body {
-  background: var(--background);
+  min-height: 100%;
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums-currency {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Claymorphism Utility Primitives
+   ============================================================================ */
+
+.clay-card {
+  box-shadow: var(--clay-card-shadow);
+  transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+.clay-card-interactive:hover {
+  box-shadow: var(--clay-card-hover-shadow);
+}
+
+.clay-inset {
+  box-shadow: var(--clay-inset-shadow);
+}
+
+.clay-btn-primary {
+  box-shadow: var(--clay-btn-primary-shadow);
+}
+
+.clay-btn-expense {
+  box-shadow: var(--clay-btn-expense-shadow);
+}
+
+.clay-btn-destructive {
+  box-shadow: var(--clay-btn-destructive-shadow);
+}
+
+.clay-btn-surface {
+  box-shadow: var(--clay-btn-surface-shadow);
+}
+
+.clay-pill {
+  box-shadow: var(--clay-pill-shadow);
+}
+
+.clay-nav-active {
+  box-shadow: var(--clay-nav-active-shadow);
+}
+
+.clay-modal {
+  box-shadow: var(--clay-modal-shadow);
+}
+
+/* Only collapse top padding on CardContent/CardFooter when preceded by a sibling CardHeader/CardContent */
+[data-slot="card-header"] + [data-slot="card-content"],
+[data-slot="card-header"] + [data-slot="card-footer"],
+[data-slot="card-content"] + [data-slot="card-footer"] {
+  padding-top: 0;
+}
+
+/* ============================================================================
+   Metallic Emerald Green Clay Info Cards
+   ============================================================================ */
+
+.clay-metallic-emerald {
+  position: relative;
+  overflow: hidden;
+  background: var(--metallic-emerald-bg);
+  border-color: var(--metallic-emerald-border);
+  box-shadow: var(--metallic-emerald-shadow);
+  color: #FFFFFF;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.clay-metallic-emerald::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 28%,
+      rgba(255, 255, 255, 0) 52%,
+      rgba(167, 243, 208, 0.1) 82%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+}
+
+.clay-metallic-emerald::after {
+  content: "";
+  position: absolute;
+  top: -45%;
+  right: -18%;
+  width: 65%;
+  height: 130%;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(110, 231, 183, 0.2) 0%,
+    rgba(110, 231, 183, 0) 70%
+  );
+}
+
+.clay-metallic-emerald:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--metallic-emerald-hover-shadow);
+}
+
+.clay-metallic-emerald > * {
+  position: relative;
+  z-index: 1;
+}
+
+.clay-metallic-emerald-soft {
+  position: relative;
+  overflow: hidden;
+  background: var(--metallic-emerald-soft-bg);
+  border-color: var(--metallic-emerald-soft-border);
+  box-shadow: var(--metallic-emerald-soft-shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.clay-metallic-emerald-soft::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(22, 168, 117, 0.06) 100%
+  );
+}
+
+.dark .clay-metallic-emerald-soft::before {
+  background: linear-gradient(
+    120deg,
+    rgba(110, 231, 183, 0.1) 0%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(22, 168, 117, 0.08) 100%
+  );
+}
+
+.clay-metallic-emerald-soft > * {
+  position: relative;
+  z-index: 1;
+}
+
+.metallic-icon-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.35),
+    0 6px 14px -4px rgba(5, 36, 26, 0.38);
+  backdrop-filter: blur(6px);
 }
